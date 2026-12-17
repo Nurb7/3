@@ -1,182 +1,95 @@
-<!DOCTYPE html>
-<html lang="kk">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Жоғары мектептегі білім сапасының менеджменті</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Safety Arcade</title>
+<meta name="claude:search" content="Four interactive games about information security: phishing or safe, a quiz, a password strength lab and a memory matching game. Colorful, in English, for students.">
 <style>
-:root{--navy:#10234a;--bg:#fff;--tx:#14213d;--soft:#eef1f7;--ac:#c8922e;--h:#10234a;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0d172e;--tx:#e9edf6;--soft:#192747;--h:#fff}}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,Arial,sans-serif}
-header{position:fixed;inset:0 0 auto;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;z-index:2}
-header select{flex:1;max-width:420px;font:inherit;padding:6px;border-radius:4px}
-header span{margin-left:auto;white-space:nowrap}
-button{font:inherit;background:transparent;color:#fff;border:1px solid #ffffff70;border-radius:4px;min-width:38px;height:34px;cursor:pointer}
-#bar{position:fixed;top:52px;left:0;height:4px;background:var(--ac);z-index:3;transition:width .3s}
-section{position:fixed;inset:56px 0 0;overflow-y:auto;display:none;padding:3vh 5vw;font-size:clamp(15px,1.15vw + .6vh,26px);line-height:1.45}
-section.on{display:flex;flex-direction:column}
-section>div{margin:auto 0;width:100%}
-h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--h);line-height:1.2}
-h2{font-size:1.65em;margin-bottom:.7em;border-left:6px solid var(--ac);padding-left:.5em}
-ul,ol{padding-left:1.3em}li{margin-bottom:.45em}li::marker{color:var(--ac)}
-.v{margin-top:1em;padding:.7em 1em;background:var(--soft);border-bottom:3px solid var(--ac);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:.85em;margin-top:.6em}
-th{background:var(--navy);color:#fff}th,td{border:1px solid #8793ad80;padding:.35em .6em;text-align:left;vertical-align:top}
-.two{display:grid;grid-template-columns:1.2fr 1fr;gap:2em;align-items:start}
-.cyc{display:flex;gap:1.4em;margin:.8em 0 .3em}
-.cyc b{flex:1;position:relative;background:var(--navy);color:#fff;border-top:4px solid var(--ac);padding:.6em;text-align:center;font-size:.85em}
-.cyc b:not(:last-child)::after{content:"→";position:absolute;right:-1.15em;top:30%;color:var(--ac)}
-.back{border:2px solid var(--ac);border-top:0;text-align:center;font-size:.8em;margin:0 8% .8em;padding:.2em}
-#title{background:#10234a;color:#fff;text-align:center}
-#title h1{color:#fff;font-size:2.4em;margin:.6em 0;border-bottom:4px solid var(--ac);padding-bottom:.6em}
-@media(max-width:700px){
-.two{grid-template-columns:1fr;gap:0}
-.cyc{flex-direction:column;gap:1.4em}.cyc b:not(:last-child)::after{content:"↓";right:50%;top:100%}
-.st thead{display:none}.st tr,.st td{display:block}.st tr{margin-bottom:.8em;border-top:3px solid var(--ac)}
-.st td::before{content:attr(data-l)": ";font-weight:700}
-}
-.ex{margin-top:.7em;padding:.5em .9em;border:2px dashed var(--ac);border-radius:6px;font-size:.85em}.ex p+p{margin-top:.35em}
-section{font-size:clamp(14px,.95vw + .7vh,23px)}
+:root{--bg:#eef0ff;--card:#fff;--ink:#14193a;--mut:#535b85;--ac:#4f46e5;--on:#fff;--ok:#0f7a4f;--no:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1026;--card:#171f45;--ink:#e8ecff;--mut:#b4bce0;--ac:#22d3ee;--on:#0b1026;--ok:#4ade80;--no:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1026;--card:#171f45;--ink:#e8ecff;--mut:#b4bce0;--ac:#22d3ee;--on:#0b1026;--ok:#4ade80;--no:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px}
+h1{font-size:34px;margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button,input{font:inherit;border-radius:12px;border:2px solid var(--ac);background:transparent;color:var(--ink);padding:10px 16px}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--ac);color:var(--on)}
+section{background:var(--card);border-radius:24px;padding:24px}
+.opts{display:grid;gap:10px}
+.msg{font-size:21px;font-weight:600;overflow-wrap:anywhere}
+.mut{color:var(--mut)}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--no);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.grid button{min-height:84px;padding:8px}
+.grid .done{border-color:var(--ok);color:var(--ok)}
+input{width:100%}
+meter{width:100%;height:24px}
 </style>
 </head>
 <body>
-<header>
-<button id="p" aria-label="Артқа">‹</button>
-<select id="m" aria-label="Бөлімдер"></select>
-<span id="c"></span>
-<button id="n" aria-label="Алға">›</button>
-<button id="f" aria-label="Толық экран">⛶</button>
-</header>
-<div id="bar"></div>
-
-<section id="title" data-t="Титул"><div>
-<p>Қорқыт Ата атындағы Қызылорда университеті</p>
-<h1>Жоғары мектептегі білім сапасының менеджменті</h1>
-<p>Орындаған: Ерғали Нұрбек Абдісаламұлы, 1-курс магистранты</p>
-<p>Оқытушы: <span contenteditable="true">[аты-жөнін жазыңыз]</span></p>
-<p>Қызылорда, 2026</p>
-</div></section>
-
-<section data-t="Өзектілігі, мақсаты"><div>
-<h2>Өзектілігі, мақсаты, міндеттері</h2>
-<ul><li><b>Өзектілігі:</b> еңбек нарығына білікті маман керек, сондықтан ЖОО білім сапасын басқаруы тиіс.</li><li><b>Мақсаты:</b> ЖОО-да білім сапасын қалай бағалап, жақсартуға болатынын көрсету.</li><li><b>Міндеттері:</b> бағалауды, диагностиканы, бағалау түрлерін және кемшіліктерін қарастыру.</li></ul>
-
-<div class="ex"><p><b>Өзектілік (неге маңызды?).</b> <i>Мысалы:</i> түлекте диплом бар, бірақ жұмыста білімін қолдана алмайды.</p><p><b>Мақсат пен міндет.</b> <i>Мысалы:</i> мақсат: ағылшынша сөйлеу; міндет: күнде 10 сөз жаттау.</p></div>
-<p class="v">Қорытынды: сапаны жақсарту үшін оны алдымен өлшей білу керек.</p>
-</div></section>
-
-<section data-t="Білім сапасы ұғымы"><div>
-<h2>Білім сапасы деген не?</h2>
-<ul><li>ISO 9000 бойынша сапа дегеніміз талаптарға сай болу.</li><li>Harvey мен Green (1993): сапа білім алушының өсуі мен өзгеруін де білдіреді.</li><li>Қарапайым айтсақ, студент нені білуі керек еді және соны меңгерді ме.</li></ul>
-
-<div class="ex"><p><b>Сапа.</b> <i>Мысалы:</i> бағдарламада «презентация жасай алады» деп жазылса, студент оны шынымен жасай алады.</p><p><b>Менеджмент (басқару).</b> <i>Мысалы:</i> кафедра үлгерімді тексеріп, әлсіз тақырыпқа қосымша сабақ қояды.</p></div>
-<p class="v">Қорытынды: сапа талапқа сай болумен де, студенттің өсуімен де өлшенеді.</p>
-</div></section>
-
-<section data-t="Мысал: ҚУ және ЕҰУ"><div>
-<h2>Мысал: екі университет</h2>
-<ul><li>Екі университетте де сапаға арналған ішкі құжат бар.</li><li>Екеуі де сыртқы аккредиттеуден өтеді.</li></ul>
-<table class="st"><thead><tr><th>Университет</th><th>Ішкі құжат</th><th>Ерекшелігі</th></tr></thead><tbody><tr><td data-l="Университет">Қорқыт Ата атындағы ҚУ</td><td data-l="Ішкі құжат">сапаны ішкі қамтамасыз ету стандарттары (2022)</td><td data-l="Ерекшелігі">2024 ж. 46 бағдарлама 5 жылға аккредиттелді</td></tr><tr><td data-l="Университет">Л.Н. Гумилев атындағы ЕҰУ</td><td data-l="Ішкі құжат">сапаны қамтамасыз ету саясаты (2020)</td><td data-l="Ерекшелігі">зерттеу университеті ретінде дамиды</td></tr></tbody></table><p style="font-size:.65em;margin-top:.5em">Дереккөздер: korkyt.edu.kz; iaar.agency (2021); adilet.zan.kz, №715 қаулы (2022).</p>
-<div class="ex"><p><b>Ішкі қамтамасыз ету.</b> <i>Мысалы:</i> кафедра меңгерушісі сабаққа қатысып, пікір береді.</p><p><b>Аккредиттеу.</b> <i>Мысалы:</i> тәуелсіз сарапшылар келіп, бағдарламаның стандартқа сайлығын тексереді.</p></div>
-<p class="v">Қорытынды: сапа ішкі ережемен де, сыртқы тексерумен де қамтамасыз етіледі.</p>
-</div></section>
-
-<section data-t="1.1 Жетістіктерді бағалау"><div>
-<h2>1.1 Білім алушылардың оқудағы жетістіктерін бағалау</h2>
-<ul><li>Бағалау студенттің не білетінін және не істей алатынын көрсетеді.</li><li>Biggs (1996): мақсат, оқыту және бағалау бір-біріне сәйкес болуы керек.</li><li>Мысалы, мақсат талдауды үйрету болса, тек жаттағанды сұрау жеткіліксіз.</li></ul>
-
-<div class="ex"><p><b>Сәйкестік.</b> <i>Мысалы:</i> жүргізуші емтиханында тек теория емес, көлік жүргізу де тексеріледі.</p></div>
-<p class="v">Қорытынды: нені үйреттік, соны бағалауымыз керек.</p>
-</div></section>
-
-<section data-t="Балдық-рейтингтік жүйе"><div>
-<h2>Балдық-рейтингтік әріптік жүйе</h2>
-<ul><li>ҚР ЖОО-ларында 100 балдық әріптік жүйе қолданылады.</li><li>Әр әріптің GPA есептеуге арналған сандық мәні бар.</li></ul>
-<table class="st"><thead><tr><th>Балл</th><th>Әріп</th><th>Баға</th></tr></thead><tbody><tr><td data-l="Балл">90–100</td><td data-l="Әріп">A, A−</td><td data-l="Баға">өте жақсы</td></tr><tr><td data-l="Балл">70–89</td><td data-l="Әріп">B+, B, B−, C+</td><td data-l="Баға">жақсы</td></tr><tr><td data-l="Балл">50–69</td><td data-l="Әріп">C, C−, D+, D</td><td data-l="Баға">қанағаттанарлық</td></tr><tr><td data-l="Балл">0–49</td><td data-l="Әріп">FX, F</td><td data-l="Баға">қанағаттанарлықсыз</td></tr></tbody></table>
-<div class="ex"><p><b>GPA (орташа балл).</b> <i>Мысалы:</i> кредиті бірдей екі пәннен A (4,0) және B (3,0) алсаңыз, GPA = 3,5.</p></div>
-<p class="v">Қорытынды: балл неғұрлым жоғары болса, GPA соғұрлым жоғары.</p>
-</div></section>
-
-<section data-t="1.2 Сапаны диагностикалау"><div>
-<h2>1.2 ЖОО білім сапасын диагностикалау</h2>
-<ul><li>Диагностика нәтижені ғана емес, оның себебін де анықтайды.</li><li>Құралдары: тест, сауалнама, үлгерімді талдау, сабаққа қатысу.</li><li>Deming циклі (PDCA): жоспарла, орында, тексер, жақсарт.</li></ul>
-<div class="cyc"><b>Жоспарла</b><b>Орында</b><b>Тексер</b><b>Жақсарт</b></div><div class="back">↑ цикл қайта басталады</div>
-<div class="ex"><p><b>Диагностика.</b> <i>Мысалы:</i> дәрігер қызуды өлшеп қана қоймай, себебін іздейді. Оқытушы да төмен балдың себебін анықтайды.</p></div>
-<p class="v">Қорытынды: мәселенің себебін тапсақ, оны түзете аламыз.</p>
-</div></section>
-
-<section data-t="PDCA және ESG"><div>
-<h2>PDCA және ESG-2015</h2>
-<ul><li>ESG: Еуропалық жоғары білімде сапаны қамтамасыз ету стандарттары.</li><li>ESG нені қамтамасыз ету керегін, ал PDCA оны қалай басқаруды көрсетеді.</li></ul>
-<table class="st"><thead><tr><th>Кезең</th><th>Университет не істейді?</th></tr></thead><tbody><tr><td data-l="Кезең">Жоспарла</td><td data-l="Университет не істейді?">сапа саясатын және бағдарламаны жасайды</td></tr><tr><td data-l="Кезең">Орында</td><td data-l="Университет не істейді?">оқытады және бағалайды</td></tr><tr><td data-l="Кезең">Тексер</td><td data-l="Университет не істейді?">нәтижені талдайды</td></tr><tr><td data-l="Кезең">Жақсарт</td><td data-l="Университет не істейді?">бағдарламаны жаңартады</td></tr></tbody></table>
-<div class="ex"><p><b>Стандарт (ESG).</b> <i>Мысалы:</i> «бағалау критерийлері алдын ала жариялансын» деген талап.</p><p><b>PDCA.</b> <i>Мысалы:</i> критерий жазу → қолдану → шағымдарды талдау → критерийді түзету.</p></div>
-<p class="v">Қорытынды: екеуі бірге сапаны жүйелі басқаруға көмектеседі.</p>
-</div></section>
-
-<section data-t="1.3 Бағалау түрлері"><div>
-<h2>1.3 Бағалау түрлері, формалары және әдістері</h2>
-<ul><li>Scriven (1967) қалыптастырушы және қорытынды бағалауды ажыратты.</li><li>Біріншісі оқуға көмектеседі, екіншісі нәтижені шығарады.</li></ul>
-<table class="st"><thead><tr><th>Түрі</th><th>Формасы мен әдісі</th><th>Мақсаты</th></tr></thead><tbody><tr><td data-l="Түрі">Диагностикалық</td><td data-l="Формасы мен әдісі">бастапқы тест</td><td data-l="Мақсаты">бастапқы деңгейді білу</td></tr><tr><td data-l="Түрі">Қалыптастырушы</td><td data-l="Формасы мен әдісі">семинар, кері байланыс</td><td data-l="Мақсаты">қатені дер кезінде түзету</td></tr><tr><td data-l="Түрі">Қорытынды</td><td data-l="Формасы мен әдісі">емтихан, қорғау</td><td data-l="Мақсаты">нәтижені анықтау</td></tr></tbody></table>
-<div class="ex"><p><b>Қалыптастырушы.</b> <i>Мысалы:</i> аспаз сорпаны пісіру кезінде дәмін татып, тұз қосады.</p><p><b>Қорытынды.</b> <i>Мысалы:</i> қонақ дайын сорпаны бағалайды.</p></div>
-<p class="v">Қорытынды: әр түрдің өз мақсаты бар.</p>
-</div></section>
-
-<section data-t="Критериалды рубрика"><div>
-<h2>Критериалды бағалау: эссе үлгісі</h2>
-<ul><li>Рубрика балл не үшін қойылатынын алдын ала көрсетеді.</li><li>Балл үлестері үлгі ретінде алынды.</li></ul>
-<table class="st"><thead><tr><th>Критерий</th><th>Балл</th><th>Не бағаланады?</th></tr></thead><tbody><tr><td data-l="Критерий">Дәлелдеу</td><td data-l="Балл">40</td><td data-l="Не бағаланады?">ой дәлелмен негізделген бе</td></tr><tr><td data-l="Критерий">Талдау</td><td data-l="Балл">40</td><td data-l="Не бағаланады?">көзқарастар салыстырылған ба</td></tr><tr><td data-l="Критерий">Рәсімдеу</td><td data-l="Балл">20</td><td data-l="Не бағаланады?">сілтемелер дұрыс па</td></tr></tbody></table>
-<div class="ex"><p><b>Рубрика.</b> <i>Мысалы:</i> дәлелдеу 32 + талдау 28 + рәсімдеу 15 = 75 балл. Студент талдауды күшейту керегін көреді.</p></div>
-<p class="v">Қорытынды: критерий анық болса, баға әділ болады.</p>
-</div></section>
-
-<section data-t="1.4 Кемшіліктер"><div>
-<h2>1.4 Бағалаудағы кемшіліктер және шешу жолдары</h2>
-<ul><li>Бағалау әділ және нақты болуы керек.</li><li>Жиі кездесетін үш кемшілікті қарастырайық.</li></ul>
-<table class="st"><thead><tr><th>Кемшілік</th><th>Себебі</th><th>Шешімі</th></tr></thead><tbody><tr><td data-l="Кемшілік">Бағаның субъективті болуы</td><td data-l="Себебі">критерий жоқ</td><td data-l="Шешімі">рубрика қолдану</td></tr><tr><td data-l="Кемшілік">Тек жаттағанды тексеру</td><td data-l="Себебі">сұрақтар тым жеңіл</td><td data-l="Шешімі">жоба, кейс беру</td></tr><tr><td data-l="Кемшілік">Кері байланыстың болмауы</td><td data-l="Себебі">тек балл қойылады</td><td data-l="Шешімі">қатені түсіндіру</td></tr></tbody></table>
-<div class="ex"><p><b>Субъективтілік.</b> <i>Мысалы:</i> бір эссеге бір оқытушы 90, екіншісі 70 балл қояды.</p><p><b>Кері байланыс.</b> <i>Мысалы:</i> «75 балл» емес, «дәлелің жақсы, бірақ салыстыру жетіспейді».</p></div>
-<p class="v">Қорытынды: анық ереже мен кері байланыс бағалауды жақсартады.</p>
-</div></section>
-
-<section data-t="Қорытынды"><div>
-<h2>Қорытынды</h2>
-<ul><li>Білім сапасын бағалау мен диагностика арқылы басқарамыз.</li><li>PDCA жұмыс ретін, ESG сапа талаптарын береді.</li><li>Ұсыныс: рубрика енгізу, кері байланыс беру, нәтижені әр семестр талдау.</li></ul>
-
-<div class="ex"><p><b>Толық цикл.</b> <i>Мысалы:</i> топ тесттен төмен балл алды → тақырып түсініксіз болған → практика қосылды → қайта тест өтті.</p></div>
-<p class="v">Қорытынды: бағалау балл қою үшін ғана емес, оқуды жақсарту үшін керек.</p>
-</div></section>
-
-<section data-t="Әдебиеттер"><div>
-<h2>Пайдаланылған әдебиеттер</h2>
-<ol style="font-size:.8em">
-<li>«Білім туралы» ҚР Заңы, 27.07.2007, №319-III.</li>
-<li>Кредиттік технология бойынша оқу процесін ұйымдастыру қағидалары. ҚР БҒМ 20.04.2011, №152 бұйрығы (қолданыстағы редакциясын тексеру қажет).</li>
-<li>Standards and Guidelines for Quality Assurance in the European Higher Education Area (ESG). Brussels, 2015.</li>
-<li>ISO 9000:2015. Quality management systems. Fundamentals and vocabulary.</li>
-<li>Biggs J. Enhancing teaching through constructive alignment // Higher Education. 1996. 32. P. 347–364.</li>
-<li>Black P., Wiliam D. Assessment and classroom learning // Assessment in Education. 1998. 5(1). P. 7–74.</li>
-<li>Bloom B.S., Hastings J.T., Madaus G.F. Handbook on Formative and Summative Evaluation of Student Learning. McGraw-Hill, 1971.</li>
-<li>Deming W.E. Out of the Crisis. MIT, 1986.</li>
-<li>Harvey L., Green D. Defining quality // Assessment &amp; Evaluation in Higher Education. 1993. 18(1). P. 9–34.</li>
-<li>Scriven M. The methodology of evaluation. Chicago: Rand McNally, 1967.</li>
-<li>Ингенкамп К. Педагогическая диагностика. М.: Педагогика, 1991.</li>
-</ol>
-<p class="v">Қорғау алдында дереккөздерді түпнұсқамен салыстырыңыз.</p>
-</div></section>
-
+<main>
+<h1>🛡️ Cyber Safety Arcade</h1>
+<nav></nav>
+<section id="game"></section>
+</main>
 <script>
-const s=[...document.querySelectorAll('section')],m=document.getElementById('m'),$=id=>document.getElementById(id);
-let i=0,x=0,y=0;
-s.forEach((e,k)=>m.add(new Option(e.dataset.t,k)));
-function go(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((e,j)=>e.classList.toggle('on',j===i));s[i].scrollTop=0;m.value=i;$('c').textContent=(i+1)+' / '+s.length;$('bar').style.width=(i+1)/s.length*100+'%'}
-$('p').onclick=()=>go(i-1);$('n').onclick=()=>go(i+1);m.onchange=()=>{go(+m.value);m.blur()};
-$('f').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-addEventListener('keydown',e=>{if(e.target===m||e.target.isContentEditable)return;
-if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
-if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
-addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(i+(dx<0?1:-1))});
-go(0);
+const g=document.getElementById('game'),nav=document.querySelector('nav');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+// each item: [question, options, correct index, explanation]
+const phish=[
+['“Your account will be deleted in 1 hour. Click here now!”',1,'Urgency is a classic trick.'],
+['Your teacher announces in class that the deadline moved to Friday.',0,'You can verify the person and nothing sensitive is asked.'],
+['“You won a free phone! Enter your card details.”',1,'Prizes that ask for card data are traps.'],
+['A friend asks you to send them the SMS code you just received.',1,'Never share one-time codes.'],
+['Your phone offers a system update in its own settings.',0,'Updates from system settings are trustworthy.'],
+['An email attachment called invoice.pdf.exe',1,'It is really a program, not a PDF.']
+].map(([q,c,w])=>[q,['✅ Safe','🎣 Trap'],c,w]);
+const quiz=[
+['Which password is strongest?',['Aidos2004','qwerty123','river-lamp-cloud-tiger-47'],2,'Length matters most. Do not reuse this public example.'],
+['What does MFA add?',['A second proof of identity','Faster internet','More storage'],0,'A stolen password alone is not enough.'],
+['In the CIA triad, “I” means…',['Internet','Integrity','Identity'],1,'Data is not changed without permission.'],
+['What is ransomware?',['A free antivirus','A backup tool','Malware that locks files for payment'],2,'Backups help you recover.'],
+['In the 3-2-1 rule, what is the “1”?',['One password','One copy kept elsewhere','One device'],1,'An offsite copy survives theft or fire.']
+];
+function rounds(list){
+ let i=0,score=0;const data=mix(list);
+ const show=()=>{
+  g.replaceChildren();
+  if(i==data.length){const b=el('button','Play again');b.onclick=()=>rounds(list);g.append(el('p',`Score: ${score} / ${data.length} ${score==data.length?'🏆':'👍'}`,'msg'),b);return}
+  const [q,o,c,w]=data[i],box=el('div',null,'opts'),out=el('p');
+  const next=el('button','Next');next.hidden=true;next.onclick=()=>{i++;show()};
+  o.forEach((t,k)=>{const b=el('button',t);b.onclick=()=>{const ok=k==c;if(ok)score++;out.textContent=(ok?'Correct! ':`Not quite. Answer: ${o[c]}. `)+w;out.className=ok?'good':'bad';box.querySelectorAll('button').forEach(x=>x.disabled=true);next.hidden=false};box.append(b)});
+  g.append(el('p',`${i+1} of ${data.length} · Score ${score}`,'mut'),el('p',q,'msg'),box,out,next);
+ };show();
+}
+function lab(){
+ const inp=el('input'),m=el('meter'),out=el('p',null,'msg');
+ inp.placeholder='Invent a password';inp.setAttribute('aria-label','Test password');m.max=100;m.low=45;m.high=70;m.optimum=100;
+ inp.oninput=()=>{const p=inp.value;let n=0;[[/[a-z]/,26],[/[A-Z]/,26],[/\d/,10],[/[^a-zA-Z\d]/,33]].forEach(([r,s])=>{if(r.test(p))n+=s});
+  let bits=p?p.length*Math.log2(n):0;if(/password|qwerty|123|(.)\1\1/i.test(p))bits/=3;
+  m.value=Math.min(100,bits);out.textContent=!p?'':bits<45?'Weak 😟 Make it longer':bits<70?'Medium 🙂 Add more characters':'Strong 💪'};
+ g.replaceChildren(el('p','Goal: build a “Strong” password.','msg'),el('p','Never type a real password here. The score is only a rough estimate.','mut'),inp,m,out);
+}
+function memory(){
+ const pairs=[['Phishing','Fake message that steals logins'],['MFA','Second proof of identity'],['Backup','Spare copy of data'],['Malware','Harmful software'],['Firewall','Filters network traffic'],['Encryption','Makes data unreadable without a key']];
+ const cards=mix(pairs.flatMap((p,k)=>p.map(t=>[t,k]))),grid=el('div',null,'grid'),info=el('p','Match each term with its meaning.','msg');
+ let first=null,lock=false,moves=0,found=0;
+ cards.forEach(([t,k])=>{const b=el('button','❓');b.onclick=()=>{
+  if(lock||b.textContent!='❓')return;b.textContent=t;
+  if(!first){first=[b,k];return}
+  moves++;const [a,j]=first;first=null;
+  if(j==k){a.className=b.className='done';if(++found==pairs.length)info.textContent=`You won in ${moves} moves! 🎉`}
+  else{lock=true;setTimeout(()=>{a.textContent=b.textContent='❓';lock=false},1100)}
+ };grid.append(b)});
+ const again=el('button','Restart');again.onclick=memory;
+ g.replaceChildren(info,grid,el('p'),again);
+}
+[['🎣 Phishing or safe',()=>rounds(phish)],['❓ Quiz',()=>rounds(quiz)],['🔑 Password lab',lab],['🧠 Memory match',memory]].forEach(([n,f],k)=>{
+ const b=el('button',n);b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f()};nav.append(b);if(!k)b.click()});
 </script>
 </body>
 </html>
